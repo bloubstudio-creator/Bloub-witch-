@@ -1,0 +1,139 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloub Witch – Unified</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #a020f0;
+      color: white;
+      overflow: hidden;
+    }
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    .page.active {
+      display: flex;
+    }
+    input, button {
+      margin: 10px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+    input {
+      width: 80%;
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+    input::placeholder {
+      color: #ddd;
+    }
+    .submit { background: white; color: #a020f0; font-weight: bold; }
+    .btn-skip { background: orange; color: white; }
+
+    .forum-post {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+    }
+    .forum-post h3 {
+      margin: 0 0 5px 0;
+      font-size: 1.1em;
+    }
+    .forum-post p {
+      margin: 0;
+      font-size: 0.9em;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="page active" id="loginPage">
+    <h1><marquee behavior="scroll" direction="left">Bloub Witch - Studio</marquee><h1>
+    <input type="email" placeholder="Enter your email">
+    <input type="password" placeholder="Enter your password">
+    <button class="submit" onclick="goTo('question1')">Enter the Magic</button>
+  </div>
+
+  <!-- QUESTION 1 -->
+  <div class="page" id="question1">
+    <h2>How old are you?</h2>
+    <input type="checkbox" id="age1"><label for="age1">13 - 18</label><br>
+    <input type="checkbox" id="age2"><label for="age2">20 - 25</label><br>
+    <button class="submit" onclick="goTo('question2')">Done</button>
+    <button class="btn-skip" onclick="goTo('question2')">Skip</button>
+  </div>
+
+  <!-- QUESTION 2 -->
+  <div class="page" id="question2">
+    <h2>How did you discover our app?</h2>
+    <input type="checkbox" id="way1"><label for="way1">Internet - Google</label><br>
+    <input type="checkbox" id="way2"><label for="way2">Social Media</label><br>
+    <input type="checkbox" id="way3"><label for="way3">Friends</label><br>
+    <input type="checkbox" id="way4"><label for="way4">Other</label><br>
+    <button class="submit" onclick="goTo('question3')">Done</button>
+    <button class="btn-skip" onclick="goTo('question3')">Skip</button>
+  </div>
+
+  <!-- QUESTION 3 -->
+  <div class="page" id="question3">
+    <h2>What are your interests?</h2>
+    <input type="checkbox" id="int1"><label for="int1">Programming</label><br>
+    <input type="checkbox" id="int2"><label for="int2">Studying</label><br>
+    <input type="checkbox" id="int3"><label for="int3">Reading / Writing</label><br>
+    <input type="checkbox" id="int4"><label for="int4">Chatting & Fun</label><br>
+    <input type="checkbox" id="int5"><label for="int5">Other</label><br>
+    <button class="submit" onclick="goTo('homePage')">Done</button>
+    <button class="btn-skip" onclick="goTo('homePage')">Skip</button>
+  </div>
+
+  <!-- HOME / FORUM -->
+  <div class="page" id="homePage">
+    <h1>Welcome to Bloub Witch Forum 👥</h1>
+    <button class="submit" onclick="window.open('https://youtube.com/@bloubwitch-studio?si=qav2C9W6cgrhdlrc')">
+      Visit Our YouTube Channel
+    </button>
+
+    <div class="forum-post">
+      <h3>🎮 Game Idea: The Witch's Maze</h3>
+      <p>A puzzle game where you must escape a magical labyrinth using spells and tricks!</p>
+    </div>
+
+    <div class="forum-post">
+      <h3>📚 Study Tip:</h3>
+      <p>Study with soft music and remove distractions. Bloub Witch believes in smart work!</p>
+    </div>
+
+
+<div class="forum-post">
+      <h3>You can find designers, programmers and authors 🥰😍</h3>
+      <p>Whatever your idea is, it grows our studio.</p>
+    </div>
+  </div>
+
+  <script>
+    function goTo(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
